@@ -23,7 +23,7 @@
   ]
  },
  "constants": {
-  "startingCash": 25000,
+  "startingCash": 30000,
   "salaryPassStart": 1500,
   "doubles": {
    "extraRoll": true,

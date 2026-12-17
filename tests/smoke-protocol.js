@@ -53,7 +53,7 @@ function attachAuto(c) {
   ok(host.lastState().phase === 'playing', 'game started');
   ok(guest.lastState().phase === 'playing', 'guest sees playing state');
   const st0 = host.lastState();
-  ok(st0.seats.length === 4 && st0.seats.every(s => s.cash === 25000), '4 players, $25,000 each');
+  ok(st0.seats.length === 4 && st0.seats.every(s => s.cash === 30000), '4 players, $30,000 each');
   ok(st0.turn === 0, 'host starts on turn 0');
 
   // non-turn roll must be rejected

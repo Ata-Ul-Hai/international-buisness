@@ -23,7 +23,7 @@ Unreadable or undocumented items were resolved by the normalizations in Section 
 | Item | Value |
 |---|---|
 | Currency symbol | `$` (dollar notes; the theme is international trade) |
-| Starting cash | **$25,000** per player |
+| Starting cash | **$30,000** per player |
 | Starting note breakdown | 2 × $5,000, 6 × $2,000, 5 × $1,000, 5 × $500 (≈ $25,000; the engine tracks a single integer balance, breakdown is only cosmetic) |
 | Bank supply | unlimited cash, **32 houses, 12 hotels** (Section 8) |
 | Pass-START salary | **$1,500** — collected on *passing or landing* on START |
@@ -266,7 +266,7 @@ The Ekta print booklet is not online; boardgames.in explicitly recommends offici
 8. **Jail escape (house rule)** — one roll attempt per turn; rolling **any doubles** frees the player and moves them by that roll (no extra roll). After **3 failed turns**, the player is freed with **no $500 bail charge** and their turn ends without moving.
 9. **UNO #7 (collect $100/site) counts as rent** — suspended while passportless. All other UNO/CHANCE effects work regardless of passport.
 10. **Normalized deed numbers** — the implementation source contained 8 internal inconsistencies (e.g. SWITZERLAND mortgage 3,300; ITALY house cost 2,000 with price 3,500). Locked normalization, matching the readable physical cards (FRANCE/IRAN mortgage $1,250 = price/2): **mortgage = price/2 exactly; cost of house = cost of hotel = price**; all affected values listed in `boardData.json → meta.normalizations`.
-11. **Starting cash $25,000** — from the Ekta-faithful implementation; boardgames.in's generic "15,000 house rule" refers to rupee editions, not this dollar edition.
+11. **Starting cash $30,000** — scaled to match official Monopoly's starting-cash-to-board-value ratio (~26.5%: Monopoly's $1,500 vs $5,660 total property value; 26.5% of this board's $112,500 total property value is ~$29,800, rounded to $30,000).
 12. **Auction decline by player who cannot afford** — auto-auction (no forced sale).
 13. **Infinite bank cash**; the bank never goes bankrupt.
 
