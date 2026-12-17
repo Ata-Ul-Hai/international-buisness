@@ -476,7 +476,8 @@
 
       const animBusy = !!(window.Anim && Anim.isBusy());
       const canManage = !isOther && !animBusy && state.phase === 'playing' && !mySeat.bankrupt &&
-        ((state.turn === me && (!state.debt || state.debt.player === me)) || (state.debt && state.debt.player === me));
+        (((state.turn === me && !state.debt && state.turnPhase !== 'auction')) || (state.debt && state.debt.player === me));
+      const canRaiseCash = canManage || (!isOther && !animBusy && state.phase === 'playing' && !mySeat.bankrupt && state.turnPhase === 'auction');
 
       grid.innerHTML = owned.map(({ s, i, t }) => {
         const band = bandColor(t);
@@ -524,15 +525,15 @@
                 btns.push(`<button class="pbtn build" data-act="buildHotel" data-tile="${i}" ${okHot ? '' : 'disabled'} title="${lockTip || `Upgrade to hotel (${fmt$(t.hotelCost)})`}">+Hotel</button>`);
               }
               if (s.hotel) {
-                const okSH = canManage && E_canSellHotel(state, i);
-                btns.push(`<button class="pbtn sell" data-act="sellHotel" data-tile="${i}" ${okSH ? '' : 'disabled'} title="${lockTip || `Sell hotel (+${fmt$(2 * t.price)})`}">−Hotel</button>`);
+                const okSH = canRaiseCash && E_canSellHotel(state, i);
+                btns.push(`<button class="pbtn sell" data-act="sellHotel" data-tile="${i}" ${okSH ? '' : 'disabled'} title="${canRaiseCash ? `Sell hotel (+${fmt$(2 * t.price)})` : lockTip}">−Hotel</button>`);
               } else if (s.houses > 0) {
-                const okSh = canManage && E_canSellHouse(state, i);
-                btns.push(`<button class="pbtn sell" data-act="sellHouse" data-tile="${i}" ${okSh ? '' : 'disabled'} title="${lockTip || `Sell house (+${fmt$(t.price / 2)})`}">−H</button>`);
+                const okSh = canRaiseCash && E_canSellHouse(state, i);
+                btns.push(`<button class="pbtn sell" data-act="sellHouse" data-tile="${i}" ${okSh ? '' : 'disabled'} title="${canRaiseCash ? `Sell house (+${fmt$(t.price / 2)})` : lockTip}">−H</button>`);
               }
             }
-            const okMort = canManage && E_canMortgage(state, i);
-            btns.push(`<button class="pbtn mort" data-act="mortgage" data-tile="${i}" ${okMort ? '' : 'disabled'} title="${lockTip || `Mortgage for +${fmt$(t.mortgage)}`}">Mort +${fmt$(t.mortgage)}</button>`);
+            const okMort = canRaiseCash && E_canMortgage(state, i);
+            btns.push(`<button class="pbtn mort" data-act="mortgage" data-tile="${i}" ${okMort ? '' : 'disabled'} title="${canRaiseCash ? `Mortgage for +${fmt$(t.mortgage)}` : lockTip}">Mort +${fmt$(t.mortgage)}</button>`);
           }
         }
 
@@ -610,20 +611,25 @@
       const isMine = s.owner === me;
       const animBusy = !!(window.Anim && Anim.isBusy());
       const canManage = !animBusy && isMine && !state.seats[me].bankrupt &&
-        ((state.turn === me && (!state.debt || state.debt.player === me)) || (state.debt && state.debt.player === me));
+        ((state.turn === me && !state.debt && state.turnPhase !== 'auction') || (state.debt && state.debt.player === me));
+      const canRaiseCash = canManage || (!animBusy && isMine && !state.seats[me].bankrupt && state.turnPhase === 'auction');
 
       const actions = [];
       if (canManage && t.type === 'country') {
         if (E_canBuild(state, me, i)) actions.push(`<button class="btn small primary" data-act="buildHouse">${ico('house', 'xs')} Build house (${fmt$(t.houseCost)})</button>`);
         if (E_canHotel(state, me, i)) actions.push(`<button class="btn small primary" data-act="buildHotel">${ico('hotel', 'xs')} Build hotel (${fmt$(t.hotelCost)})</button>`);
+      }
+      if (canRaiseCash && t.type === 'country') {
         if (E_canSellHouse(state, i)) actions.push(`<button class="btn small" data-act="sellHouse">${ico('house', 'xs')} Sell house (+${fmt$(t.price / 2)})</button>`);
         if (E_canSellHotel(state, i)) actions.push(`<button class="btn small" data-act="sellHotel">${ico('hotel', 'xs')} Sell hotel (+${fmt$(2 * t.price)})</button>`);
       }
-      if (canManage) {
+      if (canRaiseCash) {
         if (E_canMortgage(state, i)) actions.push(`<button class="btn small" data-act="mortgage">${ico('mortgage', 'xs')} Mortgage (+${fmt$(t.mortgage)})</button>`);
+      }
+      if (canManage) {
         if (s.mortgaged && E_canUnmortgage(state, me, i)) actions.push(`<button class="btn small primary" data-act="unmortgage">${ico('check', 'xs')} Claim (−${fmt$(Math.ceil(t.mortgage * 1.1))})</button>`);
       }
-      const turnNote = isMine && !canManage ? `<div class="hint" style="margin-top:.5em;text-align:center">Manage actions are available on your turn.</div>` : '';
+      const turnNote = isMine && !canRaiseCash ? `<div class="hint" style="margin-top:.5em;text-align:center">Manage actions are available on your turn.</div>` : '';
 
       const m = UI.modal('deed', `
         ${buildDeedHTML(state, i)}

@@ -217,6 +217,23 @@ S('buy vs auction');
   act(g6, 1, { type: 'auctionBid', amount: 100 });
   act(g6, 0, { type: 'auctionPass' });
   eq(owner(g6, 35), 1, 'poor player can still win at affordable bid');
+
+  // any solvent player (including non-turn bidder) can mortgage / sell houses during auction
+  const g7 = game2();
+  g7.props[1].owner = 0; g7.props[5].owner = 0; g7.props[11].owner = 0; // A has 3 Red
+  g7.props[10].owner = 1; g7.props[15].owner = 1; g7.props[20].owner = 1; // B has 3 Yellow
+  g7.props[10].houses = 1;
+  g7.players[1].cash = 50;
+  forceTurn(g7, 0);
+  g7.players[0].pos = 32;
+  settle(g7, 0);
+  act(g7, 0, { type: 'declineBuy' });
+  eq(g7.turnPhase, 'auction', 'in auction');
+  ok(act(g7, 1, { type: 'sellHouse', tile: 10 }).ok, 'non-turn bidder can sell house during auction');
+  ok(act(g7, 1, { type: 'mortgage', tile: 15 }).ok, 'non-turn bidder can mortgage during auction');
+  ok(act(g7, 1, { type: 'auctionBid', amount: 3000 }).ok, 'non-turn bidder can bid with raised cash');
+  eq(act(g7, 0, { type: 'buildHouse', tile: 1 }).ok, false, 'building blocked during auction even on active turn');
+  eq(act(g7, 1, { type: 'unmortgage', tile: 15 }).ok, false, 'unmortgaging blocked during auction');
 }
 
 /* ════════════════ 5. RENT ════════════════ */

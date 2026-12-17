@@ -851,7 +851,9 @@ function applyAction(g, idx, action, dice) {
   if (!p) return fail('No such player.');
   const isTurn = idx === g.turn && !p.bankrupt;
   const inDebt = g.debt && g.debt.player === idx;
-  const managing = (isTurn && (!g.debt || g.debt.player === idx)) || inDebt;
+  const inAuction = g.turnPhase === 'auction' && !p.bankrupt;
+  const managing = (isTurn && !g.debt && g.turnPhase !== 'auction') || inDebt;
+  const raisingCash = managing || inAuction;
 
   switch (action.type) {
     case 'roll': {
@@ -882,9 +884,9 @@ function applyAction(g, idx, action, dice) {
     }
     case 'buildHouse': if (!managing) return fail('Not allowed now.'); if (!buildHouse(g, evs, idx, action.tile)) return fail('Build not allowed (even-build rule, full group, funds, or bank supply).'); debtRaiseCheck(g, evs); break;
     case 'buildHotel': if (!managing) return fail('Not allowed now.'); if (!buildHotel(g, evs, idx, action.tile)) return fail('Hotel not allowed (needs 3 houses, full group, funds, bank supply).'); debtRaiseCheck(g, evs); break;
-    case 'sellHouse': if (!managing) return fail('Not allowed now.'); if (!sellHouse(g, evs, idx, action.tile)) return fail('Sell not allowed (even-sell rule).'); debtRaiseCheck(g, evs); break;
-    case 'sellHotel': if (!managing) return fail('Not allowed now.'); if (!sellHotel(g, evs, idx, action.tile)) return fail('No hotel to sell (or bank is out of houses).'); debtRaiseCheck(g, evs); break;
-    case 'mortgage': if (!managing) return fail('Not allowed now.'); if (!mortgageTile(g, evs, idx, action.tile)) return fail('Mortgage not allowed (buildings must be sold first).'); debtRaiseCheck(g, evs); break;
+    case 'sellHouse': if (!raisingCash) return fail('Not allowed now.'); if (!sellHouse(g, evs, idx, action.tile)) return fail('Sell not allowed (even-sell rule).'); debtRaiseCheck(g, evs); break;
+    case 'sellHotel': if (!raisingCash) return fail('Not allowed now.'); if (!sellHotel(g, evs, idx, action.tile)) return fail('No hotel to sell (or bank is out of houses).'); debtRaiseCheck(g, evs); break;
+    case 'mortgage': if (!raisingCash) return fail('Not allowed now.'); if (!mortgageTile(g, evs, idx, action.tile)) return fail('Mortgage not allowed (buildings must be sold first).'); debtRaiseCheck(g, evs); break;
     case 'unmortgage': if (!managing) return fail('Not allowed now.'); if (!unmortgageTile(g, evs, idx, action.tile)) return fail('Unmortgage not allowed (needs value + 10%).'); debtRaiseCheck(g, evs); break;
     case 'redeemPassport': if (!managing) return fail('Not allowed now.'); if (!redeemPassport(g, evs, idx)) return fail('Cannot redeem passport (needs $5000).'); debtRaiseCheck(g, evs); break;
     case 'takeCreditCard': {
