@@ -47,6 +47,7 @@ function createGame(playerDefs) {
     auction: null,
     auctionQueue: [],
     debt: null,
+    debtQueue: [],
     offers: [],
     log: [],
     winner: null,
@@ -77,18 +78,26 @@ function cashDelta(g, evs, idx, delta, reason, byIdx) {
 }
 
 /** Multi-payer collection (party house / anniversary / per-site rents):
- *  payers with insufficient cash pay down to zero — remainder waived (spec §4). */
+ *  payers with insufficient cash route through debt resolution (spec §4). */
 function collectFromEach(g, evs, collector, per, reason) {
+  if (per <= 0) return 0;
   let total = 0;
+  const debts = [];
   g.players.forEach((p, i) => {
     if (i === collector || p.bankrupt) return;
-    const pay = Math.min(per, Math.max(0, p.cash));
-    if (pay > 0) {
-      cashDelta(g, evs, i, -pay, reason, collector);
-      total += pay;
+    if (p.cash >= per) {
+      cashDelta(g, evs, i, -per, reason, collector);
+      total += per;
+    } else {
+      debts.push({ player: i, amount: per, creditor: collector, distribute: [{ to: collector, amount: per }], after: 'endTurn' });
     }
   });
   if (total > 0) cashDelta(g, evs, collector, total, reason + ' (collected)', null);
+  if (debts.length > 0) {
+    const first = debts.shift();
+    g.debtQueue.push(...debts);
+    enterDebt(g, evs, first.player, first.amount, first.creditor, first.distribute, first.after);
+  }
   return total;
 }
 
@@ -110,7 +119,7 @@ function payOrDebt(g, evs, idx, amount, creditorIdx, reason, after, distribute) 
   if (p.cash >= amount) {
     cashDelta(g, evs, idx, -amount, reason, creditorIdx);
     if (creditorIdx >= 0) cashDelta(g, evs, creditorIdx, amount, reason + ' (received)', idx);
-    (distribute || []).forEach(({ to, am }) => cashDelta(g, evs, to, am, reason + ' (share)', idx));
+    (distribute || []).forEach(({ to, amount: shareAmt }) => cashDelta(g, evs, to, shareAmt, reason + ' (share)', idx));
     return false;
   }
   const dist = distribute || (creditorIdx >= 0 ? [{ to: creditorIdx, amount }] : []);
@@ -129,7 +138,18 @@ function settleDebt(g, evs) {
     p.inJail = false; p.jailAttempts = 0;
     logEv(g, evs, 'jail', `${p.name} paid the forced bail and is free (turn ends).`, d.player);
   }
-  endTurn(g, evs);
+  nextDebtOrResume(g, evs);
+}
+
+function nextDebtOrResume(g, evs) {
+  while (g.debtQueue.length) {
+    const next = g.debtQueue.shift();
+    if (!g.players[next.player].bankrupt) {
+      enterDebt(g, evs, next.player, next.amount, next.creditor, next.distribute, next.after);
+      return;
+    }
+  }
+  nextAuctionOrResume(g, evs);
 }
 
 function netWorth(g, idx) {
@@ -229,7 +249,7 @@ function resolveLanding(g, evs, idx) {
         const total = others * C.resort.payEach;
         if (total > 0) {
           logEv(g, evs, 'cash', `${p.name} pays ${fmt(C.resort.payEach)} to each other player at the RESORT (total ${fmt(total)}).`, activeSeats(g));
-          const shares = g.players.map((q, j) => ({ to: j, am: C.resort.payEach })).filter(x => x.to !== idx && !g.players[x.to].bankrupt);
+          const shares = g.players.map((q, j) => ({ to: j, amount: C.resort.payEach })).filter(x => x.to !== idx && !g.players[x.to].bankrupt);
           payOrDebt(g, evs, idx, total, -1, 'resort expenses', 'endTurn', shares);
         }
         return;
@@ -354,7 +374,7 @@ function applyCardEvent(g, evs, idx, ev) {
 /* ------------------------------ turn flow --------------------------------- */
 function endTurn(g, evs) {
   if (g.phase !== 'playing') return;
-  if (g.debt || g.auction || g.turnPhase === 'buy') return; // wait for resolution
+  if (g.debt || g.debtQueue.length || g.auction || g.turnPhase === 'buy') return; // wait for resolution
   const p = g.players[g.turn];
   const lastWasDouble = !!(g.dice && g.dice.d1 === g.dice.d2);
   if (lastWasDouble && !p.inJail && !p.bankrupt) {
@@ -798,7 +818,7 @@ function declareBankruptcy(g, evs, idx) {
   checkWin(g, evs);
   if (g.phase === 'playing') {
     g.turnPhase = 'preRoll';
-    nextAuctionOrResume(g, evs);
+    nextDebtOrResume(g, evs);
   }
   return true;
 }

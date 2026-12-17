@@ -660,22 +660,59 @@ S('duties, party house, resort');
   eq(g3.players[0].pos, 9, 'landed resort');
   eq(cash(g3, 0), c0 - 200, 'resort −200');
   eq(cash(g3, 1), C.startingCash + 200, 'B +200');
-  // resort with poor collector → debt with distribution
+  // resort with poor collector → debt with distribution, then settle
   const g4 = game2();
   g4.players[0].pos = (9 - 3 + 36) % 36;
   g4.players[0].cash = 50;
+  g4.props[1].owner = 0; // ENGLAND (mortgage 1250)
+  const b4 = cash(g4, 1);
   settle(g4, 0);
   eq(g4.debt && g4.debt.player, 0, 'resort debt for poor player');
   eq(g4.debt.amount, 200, 'resort debt = 1 other × 200');
   eq(g4.debt.distribute.length, 1, 'distribution targets other player');
-  // poor PAYER at party house pays down to zero, no bankruptcy
+  ok(act(g4, 0, { type: 'mortgage', tile: 1 }).ok, 'mortgage to settle resort debt');
+  eq(g4.debt, null, 'resort debt settled');
+  eq(cash(g4, 1), b4 + 200, 'other player received $200 (no NaN)');
+
+  // resort bankruptcy → bank pays $200 to other player
+  const g4b = game2();
+  g4b.players[0].pos = (9 - 3 + 36) % 36;
+  g4b.players[0].cash = 50;
+  const b4b = cash(g4b, 1);
+  settle(g4b, 0);
+  ok(act(g4b, 0, { type: 'declareBankruptcy' }).ok, 'resort bankruptcy ok');
+  eq(cash(g4b, 1), b4b + 200, 'bank pays $200 resort share on bankruptcy');
+
+  // poor PAYER at party house enters debt resolution (no shortfall waiver)
   const g5 = game2();
   g5.players[1].cash = 120;
+  g5.props[1].owner = 1; // ENGLAND (mortgage 1250)
   g5.players[0].pos = (18 - 3 + 36) % 36;
+  const c5 = cash(g5, 0);
   settle(g5, 0);
-  eq(cash(g5, 1), 0, 'poor payer reduced to 0 (waiver, no bankruptcy)');
-  eq(g5.players[0].cash, c0 + 120, 'collector received what existed');
-  ok(g5.players[1].bankrupt === false, 'payer NOT bankrupt from party house');
+  eq(g5.turnPhase, 'debt', 'poor payer enters debt resolution on party house');
+  eq(g5.debt && g5.debt.player, 1, 'debtor is payer');
+  eq(g5.debt.amount, 200, 'debt is full $200');
+  ok(act(g5, 1, { type: 'mortgage', tile: 1 }).ok, 'payer mortgages to settle party house debt');
+  eq(g5.debt, null, 'party house debt settled');
+  eq(cash(g5, 1), 120 + 1250 - 200, 'payer paid full $200 after mortgaging');
+  eq(cash(g5, 0), c5 + 200, 'collector received full $200');
+
+  // multi-payer debt queue on party house (3 players, 2 poor payers)
+  const g6 = game3();
+  g6.players[1].cash = 50;
+  g6.players[2].cash = 50;
+  g6.props[1].owner = 1;
+  g6.props[5].owner = 2;
+  g6.players[0].pos = (18 - 3 + 36) % 36;
+  const c6 = cash(g6, 0);
+  settle(g6, 0);
+  eq(g6.debt && g6.debt.player, 1, 'first poor payer in debt');
+  ok(act(g6, 1, { type: 'mortgage', tile: 1 }).ok, 'first payer settles');
+  eq(g6.debt && g6.debt.player, 2, 'second poor payer queued into debt');
+  ok(act(g6, 2, { type: 'mortgage', tile: 5 }).ok, 'second payer settles');
+  eq(g6.debt, null, 'all queued debts settled');
+  eq(cash(g6, 0), c6 + 400, 'collector received $200 from each player');
 }
 
 /* ════════════════ 11. PASSPORT ════════════════ */
