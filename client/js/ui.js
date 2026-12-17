@@ -911,7 +911,7 @@
           <li>Roll 2 dice; move clockwise. <b>Pass START → +$1,500</b>.</li>
           <li><b>Doubles</b> → roll again. <b>3 doubles in a row → jail</b> (no salary).</li>
           <li><b>UNO / CHANCE</b>: match your dice total (2–12) on the centre tables; every entry lists its exact effect.</li>
-          <li><b>JAIL</b>: landing on it by roll traps you. Bail $500, roll 12 to escape (3 tries, then forced bail), or $3,000 card exit.</li>
+          <li><b>JAIL</b>: landing on it by roll traps you. Bail $500, roll doubles to escape (3 turns, then freed with no fee), or $3,000 card exit.</li>
           <li>Unowned property: <b>buy</b> (you can mortgage/sell buildings or use credit card during your turn) or send to <b>auction</b> ($100 min bids).</li>
           <li>Own <b>3+ of a colour group</b> → unimproved rent <b>doubles</b> and unlocks <b>building houses &amp; hotels</b> evenly (up to 3 houses, then hotel). Bank has 32 houses / 12 hotels.</li>
           <li><b>Mortgage</b> anytime on your turn or in debt (+50% price); <b>Claim</b> it back for mortgage + 10%. No buildings may exist on your properties in that colour group.</li>

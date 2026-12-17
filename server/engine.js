@@ -193,7 +193,7 @@ function sendToJail(g, evs, idx, reason) {
   const p = g.players[idx];
   p.pos = JAIL; p.inJail = true; p.jailAttempts = 0; p.doubles = 0;
   evs.push({ type: 'jail', player: idx, reason: reason || '' });
-  logEv(g, evs, 'jail', `${p.name} is IN JAIL${reason ? ' (' + reason + ')' : ''}. Bail ${fmt(C.jail.bailFee)}, roll 12, or credit-card exit ${fmt(C.jail.creditCardExitFee)}.`, idx);
+  logEv(g, evs, 'jail', `${p.name} is IN JAIL${reason ? ' (' + reason + ')' : ''}. Bail ${fmt(C.jail.bailFee)}, roll doubles, or credit-card exit ${fmt(C.jail.creditCardExitFee)}.`, idx);
 }
 
 /* ------------------------------- rent ------------------------------------ */
@@ -386,9 +386,10 @@ function rollDice(g, evs, idx, d1, d2) {
   evs.push({ type: 'dice', player: idx, d1, d2, total, doubles });
 
   if (g.turnPhase === 'jail') {
-    if (total === C.jail.escapeRollTotal) {
+    const escaped = C.jail.escapeOnAnyDoubles ? doubles : total === C.jail.escapeRollTotal;
+    if (escaped) {
       p.inJail = false; p.jailAttempts = 0;
-      logEv(g, evs, 'jail', `${p.name} rolled ${total}. ESCAPED JAIL and moves!`, idx);
+      logEv(g, evs, 'jail', `${p.name} rolled doubles (${d1}+${d2}=${total}). ESCAPED JAIL and moves!`, idx);
       evs.push({ type: 'jailEscape', player: idx });
       advance(g, evs, idx, total);
       resolveLanding(g, evs, idx);
@@ -396,20 +397,28 @@ function rollDice(g, evs, idx, d1, d2) {
       endTurn(g, evs);
     } else {
       p.jailAttempts++;
-      logEv(g, evs, 'jail', `${p.name} rolled ${total}. Escape failed (attempt ${p.jailAttempts} of ${C.jail.maxAttempts}).`, idx);
+      logEv(g, evs, 'jail', `${p.name} rolled ${d1}+${d2}=${total}. Escape failed (attempt ${p.jailAttempts} of ${C.jail.maxAttempts}).`, idx);
       if (p.jailAttempts >= C.jail.maxAttempts) {
-        logEv(g, evs, 'jail', `3rd failed attempt: ${p.name} MUST pay ${fmt(C.jail.bailFee)} bail. Turn ends without moving.`, idx);
-        if (!payOrDebt(g, evs, idx, C.jail.bailFee, -1, 'forced jail bail', 'freeAndEndTurn')) {
-          // payOrDebt paid directly; free and end the turn
+        if (C.jail.forcedBailOnFinalFailure > 0) {
+          logEv(g, evs, 'jail', `3rd failed attempt: ${p.name} MUST pay ${fmt(C.jail.forcedBailOnFinalFailure)} bail. Turn ends without moving.`, idx);
+          if (!payOrDebt(g, evs, idx, C.jail.forcedBailOnFinalFailure, -1, 'forced jail bail', 'freeAndEndTurn')) {
+            p.inJail = false; p.jailAttempts = 0;
+            logEv(g, evs, 'jail', `${p.name} paid the forced bail and is free (turn ends).`, idx);
+            evs.push({ type: 'jailEscape', player: idx });
+            g.dice = null;
+            endTurn(g, evs);
+          }
+        } else {
           p.inJail = false; p.jailAttempts = 0;
-          logEv(g, evs, 'jail', `${p.name} paid the forced bail and is free (turn ends).`, idx);
+          logEv(g, evs, 'jail', `3rd failed attempt: ${p.name} is freed after ${C.jail.maxAttempts} turns with no bail fee (turn ends).`, idx);
           evs.push({ type: 'jailEscape', player: idx });
           g.dice = null;
           endTurn(g, evs);
         }
       } else {
-        g.turnPhase = 'jail'; // may still pay bail / credit-exit this turn
         evs.push({ type: 'jailStay', player: idx, attempts: p.jailAttempts });
+        g.dice = null;
+        endTurn(g, evs);
       }
     }
     return;

@@ -157,9 +157,9 @@ While in jail a player still **collects rent, builds, mortgages, trades and vote
 **Ways out** (player's choice each jail turn, before rolling):
 1. **Pay bail $500** to the bank → free; then roll and move normally this turn.
 2. **Use the credit-card facility $3,000** → free; roll and move normally this turn (needs the credit card to still be unused).
-3. **Roll for escape:** if the roll totals **exactly 12**, the player walks free **and moves** by that roll (salary if it passes START). Otherwise the attempt is recorded.
-4. After the **3rd failed escape attempt** the player **must** pay the $500 bail (forced; if they cannot pay it enters debt resolution and they stay in jail until it is settled) and their turn ends **without moving**.
-5. There is no turn limit beyond the 3 attempts; a player may stay in jail indefinitely by not paying bail (rolling each of their turns), but the forced-bail rule on the 3rd failure means escape-or-pay within 3 rounds.
+3. **Roll for escape (house rule):** one roll attempt per turn. If the roll is **any doubles**, the player walks free **and moves** by that roll (salary if it passes START, no extra roll). Otherwise the attempt is recorded and the turn ends.
+4. After the **3rd failed escape attempt** (3 turns in jail without doubles), the player is **freed with no $500 bail charge** and their turn ends **without moving** (they start moving normally on their next turn).
+5. A player may stay in jail at most 3 turns (unless they pay bail or use the credit-card exit earlier).
 6. A **Get-Out-of-Jail free card does not exist** in the Ekta edition (no card decks) — this mechanic is intentionally absent.
 
 ---
@@ -263,7 +263,7 @@ The Ekta print booklet is not online; boardgames.in explicitly recommends offici
 5. **Trading** — properties trade **unimproved only** (buildings sold first), trades are atomic and validated server-side; accepted tie-breaker from Monopoly to keep the mandated trade modal sound.
 6. **Unmortgage fee** — mortgage value **+ 10% interest** (Monopoly standard; Ekta card text unreadable).
 7. **Landing on JAIL corner = jailed** — authentic Ekta rule (quoted in the implementation source from the Ekta rulebook: "A player goes to jail when your pawn arrives on it by throwing dice"). *Not* the Monopoly visiting rule.
-8. **Jail escape total = exactly 12 on 2d6** (≈ 2.8% per attempt) — from the Ekta-faithful implementation quoting the booklet; 3 attempts max, forced $500 bail after the 3rd failure.
+8. **Jail escape (house rule)** — one roll attempt per turn; rolling **any doubles** frees the player and moves them by that roll (no extra roll). After **3 failed turns**, the player is freed with **no $500 bail charge** and their turn ends without moving.
 9. **UNO #7 (collect $100/site) counts as rent** — suspended while passportless. All other UNO/CHANCE effects work regardless of passport.
 10. **Normalized deed numbers** — the implementation source contained 8 internal inconsistencies (e.g. SWITZERLAND mortgage 3,300; ITALY house cost 2,000 with price 3,500). Locked normalization, matching the readable physical cards (FRANCE/IRAN mortgage $1,250 = price/2): **mortgage = price/2 exactly; cost of house = cost of hotel = price**; all affected values listed in `boardData.json → meta.normalizations`.
 11. **Starting cash $25,000** — from the Ekta-faithful implementation; boardgames.in's generic "15,000 house rule" refers to rupee editions, not this dollar edition.

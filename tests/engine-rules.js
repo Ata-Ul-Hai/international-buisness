@@ -420,7 +420,7 @@ S('mortgage & unmortgage');
 }
 
 /* ════════════════ 8. JAIL ════════════════ */
-S('jail: bail, escape 12, forced bail, credit exit, trapped corner');
+S('jail: bail, escape doubles, 3-turn free release, credit exit, trapped corner');
 {
   // landing on JAIL corner traps
   const g = game2();
@@ -437,31 +437,37 @@ S('jail: bail, escape 12, forced bail, credit exit, trapped corner');
   eq(g.players[0].inJail, false, 'freed');
   eq(g.turnPhase, 'preRoll', 'may roll after bail');
 
-  // escape by rolling 12 → move
+  // escape by rolling any doubles → move (no extra roll)
   const g2 = game2();
   g2.players[0].inJail = true; g2.players[0].pos = E.JAIL;
   g2.turn = 0; g2.turnPhase = 'jail';
-  act(g2, 0, { type: 'roll' }, [6, 6]);
-  eq(g2.players[0].inJail, false, 'roll 12 escapes');
-  eq(g2.players[0].pos, (E.JAIL + 12) % 36, 'moved by the escape roll');
-  // 12 = 6+6 is doubles but no extra roll in jail (locked rule)
+  act(g2, 0, { type: 'roll' }, [2, 2]);
+  eq(g2.players[0].inJail, false, 'any doubles escapes');
+  eq(g2.players[0].pos, (E.JAIL + 4) % 36, 'moved by the escape roll');
   eq(g2.players[0].doubles, 0, 'jail dice never grant extra roll');
   resolveBuy(g2, 0); // escape roll may land on a buyable tile
   eq(g2.turn, 1, 'turn ends after escape move');
   eq(g2.turnPhase, 'preRoll', 'phase moved on');
 
-  // failures + forced bail on 3rd
+  // 3 failed turns (1 roll per turn) → freed with no $500 charge
   const g3 = game2();
   g3.players[0].inJail = true; g3.players[0].pos = E.JAIL;
   g3.turn = 0; g3.turnPhase = 'jail';
   const c3 = cash(g3, 0);
   act(g3, 0, { type: 'roll' }, [1, 2]);
   eq(g3.players[0].jailAttempts, 1, 'attempt 1');
+  eq(g3.players[0].inJail, true, 'stays in jail after attempt 1');
+  eq(g3.turn, 1, 'turn ends after failed attempt 1');
+  forceTurn(g3, 0);
   act(g3, 0, { type: 'roll' }, [3, 4]);
   eq(g3.players[0].jailAttempts, 2, 'attempt 2');
+  eq(g3.players[0].inJail, true, 'stays in jail after attempt 2');
+  eq(g3.turn, 1, 'turn ends after failed attempt 2');
+  forceTurn(g3, 0);
   act(g3, 0, { type: 'roll' }, [2, 5]);
-  eq(cash(g3, 0), c3 - C.jail.bailFee, '3rd failure → forced $500 bail');
-  eq(g3.players[0].inJail, false, 'freed after forced bail');
+  eq(cash(g3, 0), c3, '3rd failure → freed with no $500 charge');
+  eq(g3.players[0].inJail, false, 'freed after 3rd failed turn');
+  eq(g3.players[0].jailAttempts, 0, 'jail attempts reset');
   eq(g3.turn, 1, 'turn ends without moving');
   eq(g3.players[0].pos, E.JAIL, 'stays on jail square until next turn');
 

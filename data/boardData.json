@@ -35,9 +35,9 @@
    "landingByRollTraps": true,
    "bailFee": 500,
    "creditCardExitFee": 3000,
-   "escapeRollTotal": 12,
+   "escapeOnAnyDoubles": true,
    "maxAttempts": 3,
-   "forcedBailOnFinalFailure": 500
+   "forcedBailOnFinalFailure": 0
   },
   "passport": {
    "startWith": true,
@@ -112,8 +112,8 @@
    "resolutionState": true,
    "sellBuildingsHalfPrice": true,
    "bankruptcyToBankAuctionsProperties": true,
-   "bankruptcyToPlayerTransfersAll": true,
-   "creditorPays10PctOnReceivedMortgages": true
+   "bankruptcyToPlayerTransfersAll": false,
+   "creditorPays10PctOnReceivedMortgages": false
   },
   "victory": {
    "lastSolventPlayerWins": true,
@@ -607,7 +607,7 @@
    "index": 27,
    "name": "JAIL",
    "type": "jail",
-   "description": "Landing here by roll puts you IN JAIL (bail $500 / roll 12 / credit card $3000)"
+   "description": "Landing here by roll puts you IN JAIL (bail $500 / roll doubles / credit card $3000)"
   },
   {
    "index": 28,
