@@ -1,0 +1,882 @@
+{
+ "meta": {
+  "name": "INTERNATIONAL BUSINESS",
+  "edition": "Ekta Products Pvt. Ltd. (Delhi, India) — world map edition, BoardGameGeek #99304",
+  "currency": "$",
+  "tiles": 36,
+  "corners": [
+   0,
+   9,
+   18,
+   27
+  ],
+  "sources": [
+   "Physical board photographs (2 independent photos) transcribed via vision model",
+   "Faithful open-source implementation of the same Ekta edition (tile list cross-verified 13/13 on legible prices)",
+   "boardgames.in editorial pages (Ekta International Business; generic Indian Business)",
+   "BoardGameGeek #99304"
+  ],
+  "normalizations": [
+   "mortgage = price/2 for every purchasable site (readable physical cards FRANCE/IRAN show $1250 = price/2)",
+   "cost of house = cost of hotel = price for all countries (readable cards show Cost of House = Cost of Hotel)",
+   "SWITZERLAND mortgage 3300 -> 1750; ITALY mortgage 1000 -> 1750; ITALY houseCost 2000 -> 3500; INDIA mortgage 2750 -> 2250; INDIA houseCost 5500 -> 4500; EGYPT mortgage 1500 -> 1600; AUSTRALIA mortgage 2000 -> 1650; BRAZIL mortgage 1300 -> 1250; HONGKONG houseCost 2500 -> 2000; WATERWAYS mortgage 5000 -> 4750; RAILWAYS mortgage 5000 -> 4750; AIRWAYS mortgage 5500 -> 5250; ROADWAYS mortgage 1800 -> 1750; PETROLEUM mortgage 3100 -> 2750; SATELLITE mortgage 1250 -> 1000; USA mortgage 5000 -> 4250; SINGAPORE mortgage 1500 -> 1500 (unchanged)"
+  ]
+ },
+ "constants": {
+  "startingCash": 25000,
+  "salaryPassStart": 1500,
+  "doubles": {
+   "extraRoll": true,
+   "jailOnConsecutiveDoubles": 3,
+   "noSalaryOnJailSend": true
+  },
+  "jail": {
+   "tile": 27,
+   "landingByRollTraps": true,
+   "bailFee": 500,
+   "creditCardExitFee": 3000,
+   "escapeRollTotal": 12,
+   "maxAttempts": 3,
+   "forcedBailOnFinalFailure": 500
+  },
+  "passport": {
+   "startWith": true,
+   "submitDiceTotalOnUno": 7,
+   "redeemFee": 5000,
+   "autoRedeemAfterStartPasses": 6,
+   "suspendsRentCollectionOnly": true
+  },
+  "creditCard": {
+   "limit": 10000,
+   "installment": 2000,
+   "installments": 6,
+   "totalRepay": 12000,
+   "dueOnPassStart": true,
+   "missedInstallmentSendsToJail": true,
+   "onePerPlayerPerGame": true
+  },
+  "partyHouse": {
+   "tile": 18,
+   "collectFromEach": 200
+  },
+  "resort": {
+   "tile": 9,
+   "payEach": 200
+  },
+  "customDuty": {
+   "tile": 13,
+   "perCountry": 100,
+   "max": 1000
+  },
+  "travellingDuty": {
+   "tile": 21,
+   "perCountry": 50,
+   "max": 500
+  },
+  "monopoly": {
+   "groupSize": 5,
+   "sitesNeededForDoubleRent": 3,
+   "doublesUnimprovedRentOnly": true
+  },
+  "buildings": {
+   "maxHouses": 3,
+   "hotelReplacesHouses": true,
+   "bankHouses": 32,
+   "bankHotels": 12,
+   "evenBuild": true,
+   "evenSell": true,
+   "requireFullGroup": true,
+   "requireNoMortgageInGroup": true,
+   "sellHouseFactor": 0.5,
+   "sellHotelValueFactor": 2.0
+  },
+  "mortgage": {
+   "valueFactor": 0.5,
+   "unmortgageInterest": 0.1,
+   "noRentWhileMortgaged": true,
+   "noBuildInGroupWhileMortgaged": true
+  },
+  "auction": {
+   "minBid": 100,
+   "minIncrement": 100,
+   "includeDeclaringPlayer": true,
+   "bankNeverBids": true,
+   "unsoldIfNoBids": true
+  },
+  "trading": {
+   "propertiesUnimprovedOnly": true,
+   "mayIncludeCash": true,
+   "counterOffers": true
+  },
+  "debt": {
+   "resolutionState": true,
+   "sellBuildingsHalfPrice": true,
+   "bankruptcyToBankAuctionsProperties": true,
+   "bankruptcyToPlayerTransfersAll": true,
+   "creditorPays10PctOnReceivedMortgages": true
+  },
+  "victory": {
+   "lastSolventPlayerWins": true,
+   "fallbackRichestNetWorth": true
+  }
+ },
+ "colourGroups": {
+  "Red": [
+   1,
+   5,
+   11,
+   14,
+   17
+  ],
+  "Green": [
+   2,
+   6,
+   8,
+   30,
+   34
+  ],
+  "Yellow": [
+   10,
+   15,
+   20,
+   23,
+   26
+  ],
+  "Blue": [
+   19,
+   24,
+   28,
+   32,
+   35
+  ]
+ },
+ "utilityPairs": [
+  {
+   "members": [
+    3,
+    7
+   ],
+   "names": [
+    "WATERWAYS",
+    "SATELLITE"
+   ]
+  },
+  {
+   "members": [
+    12,
+    31
+   ],
+   "names": [
+    "AIRWAYS",
+    "PETROLEUM"
+   ]
+  },
+  {
+   "members": [
+    22,
+    33
+   ],
+   "names": [
+    "ROADWAYS",
+    "RAILWAYS"
+   ]
+  }
+ ],
+ "pawnColors": [
+  {
+   "name": "Red",
+   "hex": "#E53935"
+  },
+  {
+   "name": "Blue",
+   "hex": "#1E88E5"
+  },
+  {
+   "name": "Green",
+   "hex": "#43A047"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#FB8C00"
+  },
+  {
+   "name": "Purple",
+   "hex": "#8E24AA"
+  },
+  {
+   "name": "Teal",
+   "hex": "#00897B"
+  }
+ ],
+ "tiles": [
+  {
+   "index": 0,
+   "name": "START",
+   "type": "start",
+   "actionValue": 1500,
+   "description": "Collect $1500 as you pass or land"
+  },
+  {
+   "index": 1,
+   "name": "ENGLAND",
+   "type": "country",
+   "group": "Red",
+   "flag": "🇬🇧",
+   "capital": "LONDON",
+   "currency": "POUND",
+   "price": 2500,
+   "mortgage": 1250,
+   "houseCost": 2500,
+   "hotelCost": 2500,
+   "rents": {
+    "siteOnly": 700,
+    "house1": 1700,
+    "house2": 3400,
+    "house3": 5100,
+    "hotel": 6100
+   }
+  },
+  {
+   "index": 2,
+   "name": "IRAQ",
+   "type": "country",
+   "group": "Green",
+   "flag": "🇮🇶",
+   "capital": "BAGHDAD",
+   "currency": "DINAR",
+   "price": 5000,
+   "mortgage": 2500,
+   "houseCost": 5000,
+   "hotelCost": 5000,
+   "rents": {
+    "siteOnly": 500,
+    "house1": 1500,
+    "house2": 3000,
+    "house3": 4500,
+    "hotel": 5500
+   }
+  },
+  {
+   "index": 3,
+   "name": "WATERWAYS",
+   "type": "utility",
+   "flag": "🚢",
+   "price": 9500,
+   "mortgage": 4750,
+   "baseRent": 1400,
+   "pairedRent": 2200,
+   "pairedWith": 7
+  },
+  {
+   "index": 4,
+   "name": "UNO",
+   "type": "uno"
+  },
+  {
+   "index": 5,
+   "name": "FRANCE",
+   "type": "country",
+   "group": "Red",
+   "flag": "🇫🇷",
+   "capital": "PARIS",
+   "currency": "EURO",
+   "price": 2500,
+   "mortgage": 1250,
+   "houseCost": 2500,
+   "hotelCost": 2500,
+   "rents": {
+    "siteOnly": 300,
+    "house1": 1300,
+    "house2": 2600,
+    "house3": 3900,
+    "hotel": 4900
+   }
+  },
+  {
+   "index": 6,
+   "name": "IRAN",
+   "type": "country",
+   "group": "Green",
+   "flag": "🇮🇷",
+   "capital": "TEHRAN",
+   "currency": "RIAL",
+   "price": 2500,
+   "mortgage": 1250,
+   "houseCost": 2500,
+   "hotelCost": 2500,
+   "rents": {
+    "siteOnly": 300,
+    "house1": 1300,
+    "house2": 2600,
+    "house3": 3900,
+    "hotel": 4900
+   }
+  },
+  {
+   "index": 7,
+   "name": "SATELLITE",
+   "type": "utility",
+   "flag": "🛰️",
+   "price": 2000,
+   "mortgage": 1000,
+   "baseRent": 500,
+   "pairedRent": 1000,
+   "pairedWith": 3
+  },
+  {
+   "index": 8,
+   "name": "EGYPT",
+   "type": "country",
+   "group": "Green",
+   "flag": "🇪🇬",
+   "capital": "CAIRO",
+   "currency": "POUND",
+   "price": 3200,
+   "mortgage": 1600,
+   "houseCost": 3200,
+   "hotelCost": 3200,
+   "rents": {
+    "siteOnly": 300,
+    "house1": 1300,
+    "house2": 2600,
+    "house3": 3900,
+    "hotel": 4900
+   }
+  },
+  {
+   "index": 9,
+   "name": "RESORT",
+   "type": "resort",
+   "actionValue": 200,
+   "description": "Give $200 to each other player"
+  },
+  {
+   "index": 10,
+   "name": "CANADA",
+   "type": "country",
+   "group": "Yellow",
+   "flag": "🇨🇦",
+   "capital": "OTTAWA",
+   "currency": "CANADIAN DOLLAR",
+   "price": 4000,
+   "mortgage": 2000,
+   "houseCost": 4000,
+   "hotelCost": 4000,
+   "rents": {
+    "siteOnly": 400,
+    "house1": 1400,
+    "house2": 2800,
+    "house3": 4200,
+    "hotel": 5200
+   }
+  },
+  {
+   "index": 11,
+   "name": "GERMANY",
+   "type": "country",
+   "group": "Red",
+   "flag": "🇩🇪",
+   "capital": "BERLIN",
+   "currency": "EURO",
+   "price": 3500,
+   "mortgage": 1750,
+   "houseCost": 3500,
+   "hotelCost": 3500,
+   "rents": {
+    "siteOnly": 400,
+    "house1": 1400,
+    "house2": 2800,
+    "house3": 4200,
+    "hotel": 5200
+   }
+  },
+  {
+   "index": 12,
+   "name": "AIRWAYS",
+   "type": "utility",
+   "flag": "✈️",
+   "price": 10500,
+   "mortgage": 5250,
+   "baseRent": 1500,
+   "pairedRent": 2500,
+   "pairedWith": 31
+  },
+  {
+   "index": 13,
+   "name": "CUSTOM DUTY",
+   "type": "customduty",
+   "taxPerCountry": 100,
+   "maxTax": 1000
+  },
+  {
+   "index": 14,
+   "name": "SWITZERLAND",
+   "type": "country",
+   "group": "Red",
+   "flag": "🇨🇭",
+   "capital": "BERN",
+   "currency": "SWISS FRANC",
+   "price": 3500,
+   "mortgage": 1750,
+   "houseCost": 3500,
+   "hotelCost": 3500,
+   "rents": {
+    "siteOnly": 700,
+    "house1": 1700,
+    "house2": 3400,
+    "house3": 5100,
+    "hotel": 6100
+   }
+  },
+  {
+   "index": 15,
+   "name": "BRAZIL",
+   "type": "country",
+   "group": "Yellow",
+   "flag": "🇧🇷",
+   "capital": "BRASILIA",
+   "currency": "REAL",
+   "price": 2500,
+   "mortgage": 1250,
+   "houseCost": 2500,
+   "hotelCost": 2500,
+   "rents": {
+    "siteOnly": 300,
+    "house1": 1300,
+    "house2": 2600,
+    "house3": 3900,
+    "hotel": 4900
+   }
+  },
+  {
+   "index": 16,
+   "name": "CHANCE",
+   "type": "chance"
+  },
+  {
+   "index": 17,
+   "name": "ITALY",
+   "type": "country",
+   "group": "Red",
+   "flag": "🇮🇹",
+   "capital": "ROME",
+   "currency": "EURO",
+   "price": 3500,
+   "mortgage": 1750,
+   "houseCost": 3500,
+   "hotelCost": 3500,
+   "rents": {
+    "siteOnly": 200,
+    "house1": 1200,
+    "house2": 2400,
+    "house3": 3600,
+    "hotel": 4600
+   }
+  },
+  {
+   "index": 18,
+   "name": "PARTY HOUSE",
+   "type": "partyhouse",
+   "actionValue": 200,
+   "description": "Receive $200 from each other player"
+  },
+  {
+   "index": 19,
+   "name": "JAPAN",
+   "type": "country",
+   "group": "Blue",
+   "flag": "🇯🇵",
+   "capital": "TOKYO",
+   "currency": "YEN",
+   "price": 2500,
+   "mortgage": 1250,
+   "houseCost": 2500,
+   "hotelCost": 2500,
+   "rents": {
+    "siteOnly": 250,
+    "house1": 1250,
+    "house2": 2500,
+    "house3": 3750,
+    "hotel": 4750
+   }
+  },
+  {
+   "index": 20,
+   "name": "USA",
+   "type": "country",
+   "group": "Yellow",
+   "flag": "🇺🇸",
+   "capital": "WASHINGTON D.C.",
+   "currency": "US DOLLAR",
+   "price": 8500,
+   "mortgage": 4250,
+   "houseCost": 8500,
+   "hotelCost": 8500,
+   "rents": {
+    "siteOnly": 1000,
+    "house1": 2000,
+    "house2": 4000,
+    "house3": 6000,
+    "hotel": 7000
+   }
+  },
+  {
+   "index": 21,
+   "name": "TRAVELLING DUTY",
+   "type": "travellingduty",
+   "taxPerCountry": 50,
+   "maxTax": 500
+  },
+  {
+   "index": 22,
+   "name": "ROADWAYS",
+   "type": "utility",
+   "flag": "🚍",
+   "price": 3500,
+   "mortgage": 1750,
+   "baseRent": 800,
+   "pairedRent": 1500,
+   "pairedWith": 33
+  },
+  {
+   "index": 23,
+   "name": "MEXICO",
+   "type": "country",
+   "group": "Yellow",
+   "flag": "🇲🇽",
+   "capital": "MEXICO CITY",
+   "currency": "PESO",
+   "price": 4000,
+   "mortgage": 2000,
+   "houseCost": 4000,
+   "hotelCost": 4000,
+   "rents": {
+    "siteOnly": 900,
+    "house1": 1800,
+    "house2": 3600,
+    "house3": 5400,
+    "hotel": 6400
+   }
+  },
+  {
+   "index": 24,
+   "name": "HONGKONG",
+   "type": "country",
+   "group": "Blue",
+   "flag": "🇭🇰",
+   "capital": "HONG KONG",
+   "currency": "HK DOLLAR",
+   "price": 2000,
+   "mortgage": 1000,
+   "houseCost": 2000,
+   "hotelCost": 2000,
+   "rents": {
+    "siteOnly": 200,
+    "house1": 1200,
+    "house2": 2400,
+    "house3": 3600,
+    "hotel": 4600
+   }
+  },
+  {
+   "index": 25,
+   "name": "UNO",
+   "type": "uno"
+  },
+  {
+   "index": 26,
+   "name": "AUSTRALIA",
+   "type": "country",
+   "group": "Yellow",
+   "flag": "🇦🇺",
+   "capital": "CANBERRA",
+   "currency": "AUSTRALIAN DOLLAR",
+   "price": 3300,
+   "mortgage": 1650,
+   "houseCost": 3300,
+   "hotelCost": 3300,
+   "rents": {
+    "siteOnly": 400,
+    "house1": 1400,
+    "house2": 2800,
+    "house3": 4200,
+    "hotel": 5200
+   }
+  },
+  {
+   "index": 27,
+   "name": "JAIL",
+   "type": "jail",
+   "description": "Landing here by roll puts you IN JAIL (bail $500 / roll 12 / credit card $3000)"
+  },
+  {
+   "index": 28,
+   "name": "INDIA",
+   "type": "country",
+   "group": "Blue",
+   "flag": "🇮🇳",
+   "capital": "DELHI",
+   "currency": "RUPEE",
+   "price": 4500,
+   "mortgage": 2250,
+   "houseCost": 4500,
+   "hotelCost": 4500,
+   "rents": {
+    "siteOnly": 550,
+    "house1": 1550,
+    "house2": 3100,
+    "house3": 4650,
+    "hotel": 5650
+   }
+  },
+  {
+   "index": 29,
+   "name": "CHANCE",
+   "type": "chance"
+  },
+  {
+   "index": 30,
+   "name": "SAUDI ARABIA",
+   "type": "country",
+   "group": "Green",
+   "flag": "🇸🇦",
+   "capital": "RIYADH",
+   "currency": "RIYAL",
+   "price": 5500,
+   "mortgage": 2750,
+   "houseCost": 5500,
+   "hotelCost": 5500,
+   "rents": {
+    "siteOnly": 600,
+    "house1": 1600,
+    "house2": 3200,
+    "house3": 4800,
+    "hotel": 5800
+   }
+  },
+  {
+   "index": 31,
+   "name": "PETROLEUM",
+   "type": "utility",
+   "flag": "⛽",
+   "price": 5500,
+   "mortgage": 2750,
+   "baseRent": 500,
+   "pairedRent": 1000,
+   "pairedWith": 12
+  },
+  {
+   "index": 32,
+   "name": "CHINA",
+   "type": "country",
+   "group": "Blue",
+   "flag": "🇨🇳",
+   "capital": "BEIJING",
+   "currency": "YUAN (RMB)",
+   "price": 4500,
+   "mortgage": 2250,
+   "houseCost": 4500,
+   "hotelCost": 4500,
+   "rents": {
+    "siteOnly": 450,
+    "house1": 1450,
+    "house2": 2900,
+    "house3": 4350,
+    "hotel": 5350
+   }
+  },
+  {
+   "index": 33,
+   "name": "RAILWAYS",
+   "type": "utility",
+   "flag": "🚆",
+   "price": 9500,
+   "mortgage": 4750,
+   "baseRent": 1500,
+   "pairedRent": 2500,
+   "pairedWith": 22
+  },
+  {
+   "index": 34,
+   "name": "MALAYSIA",
+   "type": "country",
+   "group": "Green",
+   "flag": "🇲🇾",
+   "capital": "KUALA LUMPUR",
+   "currency": "RINGGIT",
+   "price": 1500,
+   "mortgage": 750,
+   "houseCost": 1500,
+   "hotelCost": 1500,
+   "rents": {
+    "siteOnly": 200,
+    "house1": 1200,
+    "house2": 2400,
+    "house3": 3600,
+    "hotel": 4600
+   }
+  },
+  {
+   "index": 35,
+   "name": "SINGAPORE",
+   "type": "country",
+   "group": "Blue",
+   "flag": "🇸🇬",
+   "capital": "SINGAPORE CITY",
+   "currency": "SINGAPORE DOLLAR",
+   "price": 3000,
+   "mortgage": 1500,
+   "houseCost": 3000,
+   "hotelCost": 3000,
+   "rents": {
+    "siteOnly": 300,
+    "house1": 1300,
+    "house2": 2600,
+    "house3": 3900,
+    "hotel": 4900
+   }
+  }
+ ],
+ "unoEvents": {
+  "payOdd": {
+   "3": {
+    "text": "Go directly to JAIL!",
+    "action": "jail",
+    "short": "Go to jail"
+   },
+   "5": {
+    "text": "School and Medical Fees: Pay $2500 to Bank.",
+    "action": "pay",
+    "amount": 2500,
+    "short": "School & medical fees"
+   },
+   "7": {
+    "text": "Submit your Passport! No right to collect rent until redeemed.",
+    "action": "passport",
+    "short": "Passport surrender"
+   },
+   "9": {
+    "text": "General Repair on all properties: $50 per house, $100 per hotel.",
+    "action": "repairs",
+    "houseCost": 50,
+    "hotelCost": 100,
+    "short": "General repairs"
+   },
+   "11": {
+    "text": "Pay Insurance premium $1500 to Bank.",
+    "action": "pay",
+    "amount": 1500,
+    "short": "Insurance premium"
+   }
+  },
+  "receiveEven": {
+   "2": {
+    "text": "It is your Anniversary! Collect $500 from each player.",
+    "action": "collectAll",
+    "amount": 500,
+    "short": "Anniversary"
+   },
+   "4": {
+    "text": "1st prize in Beauty contest! Receive $2500 from Bank.",
+    "action": "receive",
+    "amount": 2500,
+    "short": "Beauty contest prize"
+   },
+   "6": {
+    "text": "Income tax refund! Receive $2000 from Bank.",
+    "action": "receive",
+    "amount": 2000,
+    "short": "Income-tax refund"
+   },
+   "8": {
+    "text": "Go to Party House & collect $200 from each player!",
+    "action": "partyHouse",
+    "amount": 200,
+    "short": "Party House visit"
+   },
+   "10": {
+    "text": "Receive interest on shares $1500 from Bank.",
+    "action": "receive",
+    "amount": 1500,
+    "short": "Share interest"
+   },
+   "12": {
+    "text": "Sale of stocks! Collect $3000 from Bank.",
+    "action": "receive",
+    "amount": 3000,
+    "short": "Stock sale"
+   }
+  }
+ },
+ "chanceEvents": {
+  "payEven": {
+   "2": {
+    "text": "Loss in Share market: Pay $2000 to Bank.",
+    "action": "pay",
+    "amount": 2000,
+    "short": "Share-market loss"
+   },
+   "4": {
+    "text": "Fine for Accident due to Wrong Driving: Pay $1000 to Bank.",
+    "action": "pay",
+    "amount": 1000,
+    "short": "Accident fine"
+   },
+   "6": {
+    "text": "House repair: Pay $1500 to Bank.",
+    "action": "pay",
+    "amount": 1500,
+    "short": "House repair"
+   },
+   "8": {
+    "text": "Loss due to fire in godown: Pay $3000 to Bank.",
+    "action": "pay",
+    "amount": 3000,
+    "short": "Godown fire loss"
+   },
+   "10": {
+    "text": "Go directly to JAIL!",
+    "action": "jail",
+    "short": "Go to jail"
+   },
+   "12": {
+    "text": "Repair of your Car: Pay $200 to Bank.",
+    "action": "pay",
+    "amount": 200,
+    "short": "Car repair"
+   }
+  },
+  "receiveOdd": {
+   "3": {
+    "text": "Lottery prize! Receive $2500 from Bank.",
+    "action": "receive",
+    "amount": 2500,
+    "short": "Lottery prize"
+   },
+   "5": {
+    "text": "You have won crossword prize! Receive $1000 from Bank.",
+    "action": "receive",
+    "amount": 1000,
+    "short": "Crossword prize"
+   },
+   "7": {
+    "text": "Collect rent from each player: $100 for all of your sites!",
+    "action": "collectSites",
+    "amount": 100,
+    "short": "Site-rent collection"
+   },
+   "9": {
+    "text": "You have won Jackpot of $2000 from Bank!",
+    "action": "receive",
+    "amount": 2000,
+    "short": "Jackpot"
+   },
+   "11": {
+    "text": "Prize for best performance in Export: Receive $1500 from Bank.",
+    "action": "receive",
+    "amount": 1500,
+    "short": "Export prize"
+   }
+  }
+ }
+}

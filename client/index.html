@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Business — LAN Multiplayer</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/globe.svg">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════ LOBBY ═══════════════ -->
+  <section id="lobby" class="screen">
+    <div class="lobby-card">
+      <div class="lobby-brand">
+        <img class="brand-img" src="/assets/icons/globe.svg" alt="">
+        <div>
+          <div class="lobby-logo">INTERNATIONAL BUSINESS</div>
+          <div class="lobby-sub">Ekta Edition · 2–6 Players · Local LAN Multiplayer</div>
+        </div>
+      </div>
+
+      <div id="lobby-form">
+        <label class="field-label">Your display name
+          <input id="name-input" maxlength="18" placeholder="e.g. Aditi" autocomplete="off">
+        </label>
+        <div class="lobby-row">
+          <button id="btn-create" class="btn primary">Host a new room</button>
+          <span class="or">or join</span>
+          <input id="code-input" maxlength="4" placeholder="CODE" class="code-input" autocomplete="off">
+          <button id="btn-join" class="btn">Join room</button>
+        </div>
+        <div id="lobby-error" class="lobby-error"></div>
+      </div>
+
+      <div id="lobby-room" class="hidden">
+        <div class="room-head">
+          <div class="room-code">ROOM <b id="room-code">----</b></div>
+          <div class="room-head-actions">
+            <button id="btn-lobby-rename" class="btn small" title="Change your name">
+              <img class="ico" src="/assets/icons/edit.svg" alt=""> Rename
+            </button>
+            <button id="btn-copy-link" class="btn small">
+              <img class="ico" src="/assets/icons/copy.svg" alt=""> Copy invite link
+            </button>
+          </div>
+        </div>
+        <div class="share-url">Share on the LAN: <span id="share-url"></span></div>
+        <div id="seats" class="seats"></div>
+        <div class="lobby-actions">
+          <button id="btn-ready" class="btn">
+            <img class="ico" src="/assets/icons/check.svg" alt=""> Ready
+          </button>
+          <button id="btn-add-bot" class="btn small host-only">
+            <img class="ico" src="/assets/icons/bot.svg" alt=""> Add test bot
+          </button>
+          <button id="btn-start" class="btn primary host-only">
+            <img class="ico" src="/assets/icons/play.svg" alt=""> Start game
+          </button>
+        </div>
+        <details class="rules-hint">
+          <summary>Quick rules (Ekta edition)</summary>
+          <ul>
+            <li>36-tile world board · corners: <b>START · RESORT · PARTY HOUSE · JAIL</b></li>
+            <li>Pass START → <b>+$1,500</b>. Doubles roll again; 3 doubles → jail.</li>
+            <li><b>UNO / CHANCE</b>: match your <b>dice total</b> (2–12) on the centre tables.</li>
+            <li>Jail: bail <b>$500</b>, roll <b>12</b>, or credit-card exit <b>$3,000</b>.</li>
+            <li>Own <b>3+ of a colour group</b> → unimproved rent <b>doubles</b> and unlocks <b>house &amp; hotel building</b>.</li>
+            <li>Mortgage properties anytime on your turn (or in debt); reclaim them for value + 10%.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div id="saved-games-wrap" class="saved-games hidden">
+        <h3>Saved games</h3>
+        <div id="saved-games"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ GAME ═══════════════ -->
+  <section id="game" class="screen hidden">
+    <header id="topbar">
+      <div class="brand">
+        <img class="ico" src="/assets/icons/globe.svg" alt="">
+        <span>INTERNATIONAL BUSINESS</span>
+      </div>
+
+      <div id="turn-banner">—</div>
+
+      <div class="top-actions">
+        <button id="btn-rename" class="player-chip" title="Change your name">
+          <span id="my-name-dot" class="dot"></span>
+          <span id="my-name-label">Player</span>
+          <img class="ico sm" src="/assets/icons/edit.svg" alt="Edit name">
+        </button>
+        <span class="room-chip">Room <b id="game-room-code"></b></span>
+        <button id="btn-trade" class="btn small" title="Propose a trade">
+          <img class="ico" src="/assets/icons/trade.svg" alt=""> Trade
+        </button>
+        <button id="btn-save" class="btn small" title="Save game state (resume anytime)">
+          <img class="ico" src="/assets/icons/save.svg" alt=""> <span>Save</span>
+        </button>
+        <button id="btn-close-game" class="btn small danger host-only" title="Close this game for everyone">
+          <img class="ico" src="/assets/icons/close.svg" alt=""> <span>Close game</span>
+        </button>
+        <button id="btn-sound" class="btn small icon-btn" title="Toggle sound">
+          <img id="sound-ico" class="ico" src="/assets/icons/sound-on.svg" alt="Sound">
+        </button>
+        <button id="btn-help" class="btn small icon-btn" title="Game rules">
+          <img class="ico" src="/assets/icons/help.svg" alt="Rules">
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-tabs" aria-label="View switch">
+      <button class="mtab active" data-tab="board">Board</button>
+      <button class="mtab" data-tab="props">My Properties</button>
+      <button class="mtab" data-tab="info">Players &amp; Log</button>
+    </nav>
+
+    <div id="game-layout" data-mobile-tab="board">
+      <!-- LEFT COLUMN: Players + Activity Log -->
+      <aside id="col-left" class="side-col">
+        <section class="panel players-panel">
+          <div class="panel-head">
+            <h2>Players</h2>
+            <span id="bank-supply" class="meta-pill"></span>
+          </div>
+          <div id="players"></div>
+        </section>
+
+        <section id="log-panel" class="panel log-panel">
+          <div class="panel-head">
+            <h2>Activity Log</h2>
+            <span id="log-count" class="meta-pill">0</span>
+          </div>
+          <div id="log-toggle" class="log-toggle" role="tablist" aria-label="Log filter">
+            <button type="button" class="lt-btn active" data-log-filter="all">All logs</button>
+            <button type="button" class="lt-btn" data-log-filter="mine">My logs</button>
+          </div>
+          <div id="log" role="log" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <!-- CENTER COLUMN: Square Board -->
+      <main id="board-wrap">
+        <div id="board">
+          <div id="center">
+            <div class="title">INTERNATIONAL<br>BUSINESS</div>
+            <div id="board-msg"></div>
+            <div id="card-boxes">
+              <div class="cbox" id="box-uno-odd"><h3>UNO <span>ODD PAY</span></h3><ol></ol></div>
+              <div class="cbox" id="box-uno-even"><h3>UNO <span>EVEN GET</span></h3><ol></ol></div>
+              <div class="cbox" id="box-chance-odd"><h3>CHANCE <span>ODD GET</span></h3><ol></ol></div>
+              <div class="cbox" id="box-chance-even"><h3>CHANCE <span>EVEN PAY</span></h3><ol></ol></div>
+            </div>
+          </div>
+          <div id="tiles"></div>
+          <div id="pawn-layer"></div>
+          <div id="float-layer"></div>
+        </div>
+      </main>
+
+      <!-- RIGHT COLUMN: Turn Console + Always-Visible My Properties -->
+      <aside id="col-right" class="side-col">
+        <section id="turn-console" class="panel turn-panel">
+          <div class="turn-top">
+            <div id="dice-area">
+              <div class="die" id="die-1"></div>
+              <div class="die" id="die-2"></div>
+            </div>
+            <div id="my-actions"></div>
+          </div>
+          <div id="debt-panel" class="debt-banner hidden"></div>
+        </section>
+
+        <section id="manage-panel" class="panel props-panel">
+          <div class="panel-head">
+            <h2><span id="props-title">My Properties</span> <span id="my-prop-count" class="count-tag">0</span></h2>
+            <div class="prop-meta-wrap">
+              <div id="my-prop-meta" class="prop-meta"></div>
+              <button id="btn-view-mine" class="btn small hidden" title="Back to my properties">My cards</button>
+            </div>
+          </div>
+          <div id="props-viewing" class="props-viewing hidden"></div>
+          <div id="my-props-grid" class="props-grid"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MODALS & TOASTS ═══════════════ -->
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+</div>
+
+<script src="/js/net.js"></script>
+<script src="/js/sfx.js"></script>
+<script src="/js/anim.js"></script>
+<script src="/js/board.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

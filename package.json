@@ -1,0 +1,23 @@
+{
+  "name": "international-business",
+  "version": "1.0.0",
+  "description": "Server-authoritative LAN multiplayer board game with a zero-dependency Node.js server and browser client.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node tests/engine-rules.js",
+    "test:smoke": "node tests/smoke-protocol.js",
+    "test:full": "node tests/full-game.js"
+  },
+  "keywords": [
+    "board-game",
+    "multiplayer",
+    "lan",
+    "websocket",
+    "nodejs"
+  ]
+}

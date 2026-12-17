@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies
+node_modules/
+
+# Runtime data (saved games contain player session tokens)
+data/saves/*
+!data/saves/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Environment files
+.env
+.env.*
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Browser test artifacts
+playwright-report/
+test-results/
+shots/
